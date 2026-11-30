@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Random Color Generator</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: #212121;
+        color: white;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding-top: 150px;
+        transition: background-color 0.3s;
+      }
+
+      h1 {
+        font-size: 35px;
+        margin-bottom: 30px;
+      }
+
+      button {
+        padding: 12px 35px;
+        margin: 10px;
+        font-size: 18px;
+        font-weight: bold;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+
+      #start {
+        background-color: green;
+        color: white;
+      }
+
+      #stop {
+        background-color: red;
+        color: white;
+      }
+
+      button:hover {
+        opacity: 0.8;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Random Background Color Generator</h1>
+
+    <button id="start">START</button>
+    <button id="stop">STOP</button>
+
+    <script>
+      // Generate a random color
+
+      const randomColor = function () {
+        const hex = "0123456789ABCDEF";
+
+        let color = "#";
+
+        for (let i = 0; i < 6; i++) {
+          color += hex[Math.floor(Math.random() * 16)];
+        }
+
+        return color;
+      };
+
+      let interval
+
+      const startchangebg = function(){
+        if(!interval){
+            interval = setInterval(change, 1000);
+        }
+
+        function change(){
+            document.body.style.backgroundColor = randomColor();
+        }
+      }
+
+      const stopchangebg = function(){
+        clearTimeout(interval);
+        interval = null;
+      }
+
+      document.querySelector('#start').addEventListener('click', startchangebg);
+
+      document.querySelector('#stop').addEventListener('click', stopchangebg);
+    </script>
+  </body>
+</html>
+ 
